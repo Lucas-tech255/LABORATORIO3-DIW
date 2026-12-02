@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Matrículas</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <a href="index.html" class="marca">Portal de Matrículas</a>
+            <span class="small">Universidade · Portal acadêmico</span>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <section id="acesso" class="row g-4 align-items-center py-4">
+            <div class="col-md-6">
+                <span class="etiqueta">SISTEMA ACADÊMICO</span>
+                <h1 class="mt-3">Seu próximo semestre<br>começa aqui.</h1>
+            </div>
+            <div class="col-md-6 col-lg-5 ms-lg-auto">
+                <div class="card p-4">
+                    <h2 class="h4">Acesso ao sistema</h2>
+                    <form id="form-acesso">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" id="email" class="form-control mb-3"
+                            placeholder="usuario@universidade.edu.br" autocomplete="off">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input type="password" id="senha" class="form-control mb-3" placeholder="Senha"
+                            autocomplete="off">
+                        <label for="perfil" class="form-label">Área para visualizar</label>
+                        <select id="perfil" class="form-select mb-3">
+                            <option value="aluno">Aluno</option>
+                            <option value="professor">Professor</option>
+                            <option value="secretaria">Secretaria</option>
+                        </select>
+                        <button class="btn btn-primary w-100">Visualizar painel</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="painel" hidden>
+            <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="Áreas do sistema">
+                <button class="btn btn-outline-primary" data-area="aluno" type="button">Aluno</button>
+                <button class="btn btn-outline-primary" data-area="professor" type="button">Professor</button>
+                <button class="btn btn-outline-primary" data-area="secretaria" type="button">Secretaria</button>
+                <button class="btn btn-outline-secondary ms-auto" id="voltar" type="button">Voltar ao acesso</button>
+            </nav>
+            <div id="mensagem" class="alert" role="status" hidden></div>
+
+            <section id="aluno" hidden>
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+                    <div><span class="etiqueta">ÁREA DO ALUNO</span>
+                        <h1 class="h2 mt-2">Matrícula em disciplinas</h1>
+                        <p class="text-secondary mb-0">Ciência da Computação · 2027/1</p>
+                    </div>
+                    <span class="badge text-bg-success">Período de matrículas</span>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card p-3"><span class="text-secondary small">Primeiras opções</span><strong
+                                class="fs-3" id="total-obrigatorias">0 / 4</strong></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-3"><span class="text-secondary small">Alternativas</span><strong class="fs-3"
+                                id="total-optativas">0 / 2</strong></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-3"><span class="text-secondary small">Créditos selecionados</span><strong
+                                class="fs-3" id="total-creditos">0</strong></div>
+                    </div>
+                </div>
+                <div class="card p-3 p-md-4 mb-4">
+                    <h2 class="h5">Disciplinas disponíveis</h2>
+                    <label for="busca" class="form-label mt-2">Pesquisar disciplina</label>
+                    <input id="busca" type="search" class="form-control mb-3" placeholder="Digite o nome da disciplina">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Disciplina</th>
+                                    <th>Professor</th>
+                                    <th>Créditos</th>
+                                    <th>Inscritos</th>
+                                    <th>Opção</th>
+                                </tr>
+                            </thead>
+                            <tbody id="disciplinas"></tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button id="conferir" class="btn btn-primary" type="button">Conferir seleção</button>
+                        <button id="limpar" class="btn btn-outline-secondary" type="button">Limpar seleção</button>
+                    </div>
+                </div>
+                <div class="card p-3 p-md-4">
+                    <h2 class="h5">Resumo da seleção</h2>
+                    <ul id="resumo" class="mb-0">
+                        <li>Nenhuma disciplina selecionada.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="professor" hidden>
+                <span class="etiqueta">ÁREA DO PROFESSOR</span>
+                <h1 class="h2 mt-2">Consulta de turmas</h1>
+                <p class="text-secondary">Professor: Ana Souza · Semestre 2027/1</p>
+                <div class="card p-3 p-md-4">
+                    <label for="turma" class="form-label">Disciplina</label>
+                    <select id="turma" class="form-select mb-4">
+                        <option value="1">Algoritmos e Estruturas de Dados</option>
+                        <option value="3">Banco de Dados</option>
+                    </select>
+                    <h2 class="h5">Alunos matriculados</h2>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Aluno</th>
+                                    <th>Opção</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alunos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="secretaria" hidden>
+                <span class="etiqueta">ÁREA DA SECRETARIA</span>
+                <h1 class="h2 mt-2">Visão do semestre</h1>
+                <p class="text-secondary">Currículo · Ciência da Computação · 2027/1</p>
+                <div class="card p-3 p-md-4">
+                    <h2 class="h5">Disciplinas ofertadas</h2>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Disciplina</th>
+                                    <th>Professor</th>
+                                    <th>Inscritos</th>
+                                    <th>Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ofertas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="container py-4 small text-secondary">Desenvolvimento de Interfaces Web · Laboratório 03</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
